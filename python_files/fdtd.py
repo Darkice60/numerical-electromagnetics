@@ -186,9 +186,9 @@ while True:
         print("Not in domain. Try again.")
         continue
     # print the values of the array's through time
-    print("E_x: " + e_x_hist[:, x_index, y_index, z_index])
-    print("E_y: " + e_y_hist[:, x_index, y_index, z_index])
-    print("E_z: " + e_z_hist[:, x_index, y_index, z_index])
-    print("H_x: " + h_x_hist[:, x_index, y_index, z_index])
-    print("H_y: " + h_y_hist[:, x_index, y_index, z_index])
-    print("H_z: " + h_z_hist[:, x_index, y_index, z_index])
+    print("E_x: " , e_x_hist[:, x_index, y_index, z_index])
+    print("E_y: " , e_y_hist[:, x_index, y_index, z_index])
+    print("E_z: " , e_z_hist[:, x_index, y_index, z_index])
+    print("H_x: " , h_x_hist[:, x_index, y_index, z_index])
+    print("H_y: " , h_y_hist[:, x_index, y_index, z_index])
+    print("H_z: " , h_z_hist[:, x_index, y_index, z_index])
