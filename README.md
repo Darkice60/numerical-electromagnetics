@@ -19,6 +19,7 @@ The FDTD simulator utilizes Yee's method and its staggered grid. It is a numeric
 ### Laplace and Poisson Solvers
 
 The electrostatic potential is governed by Laplace's and Poisson's equations::
+
 $$
 \nabla^2 V = 0
 \\
@@ -28,14 +29,17 @@ $$
 The Program uses the Finite Difference Approximation (FDA) to approximate the PDEs over a discrete grid in space.
 
 The 2D Laplacian with uniform spacing ($h$) can be approximated as:
+
 $$
 \nabla^2 V \approx \frac{V_{i+1,j}+V_{i-1,j}+V_{i,j+1}+V_{i,j-1}-4V_{i,j}}{h^2}
 $$
 
 Where:
+
 $$
 V_{i,j}=\frac{1}{4} (V_{i+1,j}+V_{i-1,j}+V_{i,j+1}+V_{i,j-1} + \frac{h^2\rho_{i,j}}{\varepsilon_0})
 $$
+
 (When Laplace's equation is being solved, $\rho$ is simply equal to $0$) 
 
 This means that, at an interior grid point, the potential is the average of its four neighbouring points.
@@ -55,6 +59,7 @@ The FDTD method is 	fundamentally built on Maxwell's qquations, Gauss' Laws for 
 $$
 \nabla\times\mathbf E=-\mu_0\frac{\partial\mathbf H}{\partial t}
 $$
+
 $$
 \nabla\times\mathbf H=
 \mathbf J+\varepsilon_0\frac{\partial\mathbf E}{\partial t}
