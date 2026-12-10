@@ -40,11 +40,41 @@ $$
 
 This means that, at an interior grid point, the potential is the average of its four neighbouring points.
 
-The program uses the boundary conditions along the edge of the domain given to then calculate the potential and electric field throughout the domain
+The program uses the boundary conditions along the edge of the domain given to then calculate the potential and electric field throughout the domain.
+
+The electric field is found using the relationship below:
+
+$$
+\mathbf{E} = -\nabla V
+$$
 
 ### Finite-Difference Time-Domain (FDTD) Method
 
-To be added.
+The FDTD method is 	fundamentally built on Maxwell's qquations, Gauss' Laws for electricity and magnetism are obeyed, we use the curl relations:
+
+$$
+\nabla\times\mathbf E=-\mu_0\frac{\partial\mathbf H}{\partial t}
+$$
+$$
+\nabla\times\mathbf H=
+\mathbf J+\varepsilon_0\frac{\partial\mathbf E}{\partial t}
+$$
+
+Where $(\mathbf{B}=\mu_0 \mathbf{H})$ and $(\mathbf{D}=\varepsilon_0 \mathbf{E})$.
+
+However, these are continuous PDEs, we must discretize them.
+This is done through Yee's staggered grid, where electric field components are located along the edges of a 3D voxel and magnetic field components are located on the faces of them.
+This arrangement allows the curl operations to be approximated using field components.
+<p align="center">
+  <img src="docs/yee_cell_diagram.png" alt="Yee staggered grid" width="350" />
+</p>
+Along with this, the fields are temporally staggered.
+This allows a leapfrog time-stepping system, where the previous field in time allows the next field to be calculated a half step in advance.
+Example:
+
+$$
+\mathbf{H}^{n-\frac{1}{2}} \rightarrow  \mathbf{E}^n \rightarrow \mathbf{H}^{n-\frac{1}{2}}
+$$
 
 ## Examples
 
