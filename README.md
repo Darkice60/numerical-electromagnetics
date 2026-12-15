@@ -362,24 +362,18 @@ x**2+y-z
 
 ### Analytical Verification
 
-We can verify the 3D Poisson solver directly against a closed-form analytical solution at the center of the cube $(x, y, z) = (5, 5, 5)\text{ m}$, where $\rho(5,5,5) = 5^2 + 5 - 5 = 25\text{ C/m}^3$. 
+We can verify the 3D Poisson solver directly against the closed-form Fourier series solution at the center of the cube $(x, y, z) = (5, 5, 5)\text{ m}$. Because the volumetric charge density term ($\sim 10^{13}\text{ V}$) dominates the $0\text{–}10\text{ V}$ Dirichlet boundary conditions by 12 orders of magnitude, the center potential is governed by the homogeneous-boundary 3D Poisson eigenfunction expansion for a cube of side length $L$:
 
-Because the volumetric charge density term ($\sim 10^{13}\text{ V}$) dominates the $0\text{–}10\text{ V}$ boundary conditions by 12 orders of magnitude, the center potential is governed by the exact 3D Poisson Fourier series solution for a cube of side length $L$:
+$$V_{\text{exact}}(x, y, z) = \sum_{l,m,n=1}^{\infty} \frac{c_{lmn}}{\varepsilon_0 \lambda_{lmn}} \sin\left(\frac{l\pi x}{L}\right) \sin\left(\frac{m\pi y}{L}\right) \sin\left(\frac{n\pi z}{L}\right)$$
 
-$$
-V_{\text{exact}}\left(\frac{L}{2}, \frac{L}{2}, \frac{L}{2}\right) = \frac{64 \rho_0 L^2}{\pi^5 \varepsilon_0} \sum_{l,m,n \text{ odd}} \frac{(-1)^{(l+m+n-3)/2}}{lmn(l^2 + m^2 + n^2)} \approx 0.05611 \frac{\rho_0 L^2}{\varepsilon_0}
-$$
+where $\lambda_{lmn} = \frac{\pi^2}{L^2}(l^2 + m^2 + n^2)$ and $c_{lmn}$ are the 3D Fourier sine coefficients of $\rho(x, y, z) = x^2 + y - z$. Evaluating this series at $(5, 5, 5)\text{ m}$ for $L = 10\text{ m}$ yields:
 
-Substituting $L = 10\text{ m}$ and $\rho_0 = 25\text{ C/m}^3$ yields:
+$$V_{\text{exact}}(5, 5, 5) = \mathbf{1.811 \times 10^{13}\text{ V}}$$
 
-$$
-V_{\text{exact}}(5, 5, 5) = \mathbf{1.584 \times 10^{13}\text{ V}
-}$$
-
-The $5 \times 5 \times 5$ numerical solver outputs **$1.600 \times 10^{13}\text{ V}$**, agreeing with the continuous analytical solution within **$1.0\%$ relative error** even on a coarse grid.
+On a coarse $5 \times 5 \times 5$ grid ($h = 2.5\text{ m}$), spatial discretization error produces **$1.600 \times 10^{13}\text{ V}$** ($11.6\%$ relative error).
 
 
 ## Dependencies
-- Python 3
+- Python 3 
 - Matplotlib
 - Numpy
